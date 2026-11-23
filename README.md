@@ -2,7 +2,7 @@
 
 Internal research notes for designing EIP-8141 frame transactions on Rootstock. Nothing here is published, and nothing should be posted to the EIP repository, the Ethereum Magicians thread or any public channel without an explicit decision by the author.
 
-Last updated: 19 November 2026.
+Last updated: 23 November 2026.
 
 ## Layout
 
@@ -50,13 +50,23 @@ All work is pinned to these. Re-pin before relying on any result.
 
 ## Prototype branches
 
-Local only. Only `frame-spike` has been pushed, to a personal remote. Do not push the others.
+The rskj branches are pushed to the private repo [jurajpiar/rsk-frame-transactions](https://github.com/jurajpiar/rsk-frame-transactions), whose default branch is `fixes-spike`. Each has a draft pull request against `pr3558` (the head of rskj PR #3558, `49db5f1`, which every spike is built on), so its diff shows only the spike work. The pull requests are for reading, not merging. The powpeg-node and rsk-powhsm branches are local only.
 
-- rskj: `frame-spike`, `fee-spike`, `fee-spike-amd64`, `fee-spike-disk`, `pool-spike`, `hsm-spike`, `receipt-spike`, `conformance-spike`, `fixes-spike`.
-- powpeg-node: `hsm-spike`.
-- rsk-powhsm: `hsm-spike`.
+| Repository | Branch | Pull request |
+| --- | --- | --- |
+| rskj | `fixes-spike` | [#11](https://github.com/jurajpiar/rsk-frame-transactions/pull/11) |
+| rskj | `conformance-spike` | [#12](https://github.com/jurajpiar/rsk-frame-transactions/pull/12) |
+| rskj | `receipt-spike` | [#13](https://github.com/jurajpiar/rsk-frame-transactions/pull/13) |
+| rskj | `hsm-spike` | [#14](https://github.com/jurajpiar/rsk-frame-transactions/pull/14) |
+| rskj | `pool-spike` | [#15](https://github.com/jurajpiar/rsk-frame-transactions/pull/15) |
+| rskj | `fee-spike-disk` | [#16](https://github.com/jurajpiar/rsk-frame-transactions/pull/16) |
+| rskj | `fee-spike-amd64` | [#17](https://github.com/jurajpiar/rsk-frame-transactions/pull/17) |
+| rskj | `fee-spike` | [#18](https://github.com/jurajpiar/rsk-frame-transactions/pull/18) |
+| rskj | `frame-spike` | [#19](https://github.com/jurajpiar/rsk-frame-transactions/pull/19) |
+| powpeg-node | `hsm-spike` | Local only |
+| rsk-powhsm | `hsm-spike` | Local only |
 
-`fixes-spike` is the most complete: it contains the receipt encoding, atomic batches, transient storage, the six introspection opcodes and the fixes from the conformance run.
+`fixes-spike` is the most complete: it contains the receipt encoding, atomic batches, transient storage, the six introspection opcodes and the fixes from the conformance run. It does not contain the last commits of `fee-spike-amd64` (handoff notes) and `fee-spike-disk` (the disk-backed state harness and its findings).
 
 ## Findings and tasks
 
