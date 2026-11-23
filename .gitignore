@@ -1,0 +1,10 @@
+# raw exports from Claude; docs/ holds the converted result
+incoming/*
+!incoming/.gitkeep
+
+# local review patterns for tools/convert_docs.py
+tools/sensitive_hints.local
+
+# editor and OS noise
+.DS_Store
+*.swp
