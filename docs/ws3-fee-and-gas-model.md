@@ -2,7 +2,7 @@
 
 # Fee and gas model for frame transactions on Rootstock (WS3)
 
-Nov 16, 2026 · @Shan Claudon
+*Written by Claude, an AI model, in research sessions directed by Juraj Piar. Confidence figures are Claude's estimates, reached by Bayesian updating: a prior, then a likelihood ratio for each piece of evidence. The priors and ratios are Claude's judgements, and each update is recorded in the hypothesis log. Nothing here has been reviewed by anyone else.*
 
 ## Proposal in brief
 
@@ -141,7 +141,7 @@ The transaction is valid if `gas_price` is at least the block's minimum gas pric
 | Priority fee means a tip above a floor, as on Ethereum | Yes | No, it is the whole price |
 | Wallet built for Ethereum, with RPC reporting a base fee of 0 as PR #3558 does | Valid, and charged up to the minimum gas price more per gas than it intended | Valid, charged what it intended |
 
-The last row is reasoning from the formulas and has not been tested. I first leaned to the minimum gas price as base fee. The follow-up changed that: it costs more in rskj than expected, and it overcharges wallets unless RPC is also changed to report the minimum gas price as the base fee. I now lean to the zero base fee, at about 65%. The decision still belongs with the RSKIP-546 authors, since all typed transactions should read these fields one way.
+The last row is reasoning from the formulas and has not been tested. Claude first leaned to the minimum gas price as base fee. The follow-up changed that: it costs more in rskj than expected, and it overcharges wallets unless RPC is also changed to report the minimum gas price as the base fee. Claude now leans to the zero base fee, at about 65%. The decision still belongs with the RSKIP-546 authors, since all typed transactions should read these fields one way.
 
 ### Charging the payer
 

@@ -2,7 +2,7 @@
 
 # Bridge and sender identity audit for frame transactions (WS8)
 
-Nov 18, 2026 · @Shan Claudon
+*Written by Claude, an AI model, in research sessions directed by Juraj Piar. Confidence figures are Claude's estimates, reached by Bayesian updating: a prior, then a likelihood ratio for each piece of evidence. The priors and ratios are Claude's judgements, and each update is recorded in the hypothesis log. Nothing here has been reviewed by anyone else.*
 
 ## Findings in brief
 
@@ -11,13 +11,13 @@ Nov 18, 2026 · @Shan Claudon
 - A sender that has code is not recognised as a contract by the Bridge. Only the missing key stops it.
 - The serious finding is outside the Bridge. A frame transaction that registers a rejected peg-in would create a refund peg-out whose receipt the PowHSM firmware cannot parse. That peg-out then holds back older peg-outs, and each signing attempt ends the federation node's process. All three points were confirmed by test on 18 November.
 - Recommended for launch: three small Bridge changes. Refuse the two peg-out-creating methods from frame transactions, reject keyless peg-outs cleanly with a refund, and test explicitly for senders with code.
-- The research plan's hypothesis that per-frame receipts break an HSM consumer goes from 23% to 97%. My earlier correction of it was incomplete. The three Bridge changes are now a precondition for activating frame transactions.
+- The research plan's hypothesis that per-frame receipts break an HSM consumer goes from 23% to 97%. Claude's earlier correction of it was incomplete. The three Bridge changes are now a precondition for activating frame transactions.
 
 ## Scope and method
 
 Code read: rskj master `36e3780` (the peg package is identical at PR #3558 head `49db5f1`), powpeg-node `b6df54a`, rsk-powhsm `df55641`, EIP-8141 at `dc5d5fa`.
 
-I searched the peg, REMASC and native-contract packages for every place that reads something identifying the transaction or its sender: `getSender`, `getKey`, the class check for internal transactions, the local-call flag, `getValue` and `getHash`. Then I followed the transaction hash into the federation node and the PowHSM firmware.
+Claude searched the peg, REMASC and native-contract packages for every place that reads something identifying the transaction or its sender: `getSender`, `getKey`, the class check for internal transactions, the local-call flag, `getValue` and `getHash`. Then it followed the transaction hash into the federation node and the PowHSM firmware.
 
 Everything here is read in code. Nothing was run, apart from what the spike already tested (a secp256k1 sender pegs out, a keyless sender halts). Predictions were logged before reading, in row 29 of the [hypothesis log](hypothesis-log.md).
 
@@ -36,7 +36,7 @@ The Bridge receives one `Transaction` object per call. For a top-level call it i
 | `UnionBridgeSupportImpl.java` (8 sites), `BridgeSupport.java:3009` | Sender address | Union bridge caller checks | Address comparison only |
 | `BridgeSupport.java:875, 993, 1004` | Sender address | Peg-out refund destination and events | The refund goes to the frame sender. Correct. |
 | `BridgeSupport.java:874, 3010` | `getValue()` | Peg-out amount | The adapter must report the frame's value, not a transaction total. |
-| `BridgeSupport.java:999` | `getHash()` | Stored with each peg-out request | Two peg-out frames in one transaction store the same hash twice. Legacy transactions can never do this. Untested. |
+| `BridgeSupport.java:999` | `getHash()` | Stored with each peg-out request | Two peg-out frames in one transaction store the same hash twice. Legacy transactions can never do this. Tested on 18 November: both requests are created and paid correctly. |
 | `BridgeSupport.java:375` | `getHash()` | Creation hash of the refund peg-out when a peg-in is rejected | The hash that the federation node later looks up. See the next section. |
 | `BridgeSupport.java:2906 to 2915` | Cast to `InternalTransaction`, origin hash | Flyover refund when the locking cap is exceeded | The origin hash is the top-level transaction, which could be a frame transaction. Same issue as the row above. |
 | `Bridge.java:1660` | Local-call flag | Methods callable only through `eth_call` | The adapter must carry the flag. |
@@ -81,7 +81,7 @@ This also corrects the research plan. It said peg-outs are created only in feder
 
 ### Test results, 18 November
 
-Run by Claude Code on local branches named `hsm-spike` in rskj, powpeg-node and rsk-powhsm. Full record in `HSM-FINDINGS.md`. No main code was changed.
+Run by Claude Code on branches named `hsm-spike` in rskj, powpeg-node and rsk-powhsm. Full record in `HSM-FINDINGS.md`. No main code was changed.
 
 **The refund case (run in regtest).** A peg-in with an invalid payload from a single-key address is rejected with a refund. Registered by a legacy, a type 2 and a frame transaction in turn, it creates one refund peg-out each time, and the stored creation hash equals the transaction hash in all three.
 
@@ -121,7 +121,7 @@ What this adds up to: if frame transactions were activated without a guard, one 
 Two consequences beyond frame transactions:
 
 - The released firmware rejects type 2 receipts as well. Typed transactions (RSKIP-543 and 546) therefore need firmware 6.0.0 on every federator before they activate. The Bridge team has evidently planned for this, since typed-receipt support was added on 9 November.
-- Which peg-in rejections refund (read): an invalid version 1 payload when a refund address is known, and a multisig sender when all outputs go to federations of one format. Exceeding the locking cap no longer refunds once RSKIP-379 is active, so the flyover exposure noted above is narrower than I wrote.
+- Which peg-in rejections refund (read): an invalid version 1 payload when a refund address is known, and a multisig sender when all outputs go to federations of one format. Exceeding the locking cap no longer refunds once RSKIP-379 is active, so the flyover exposure noted above is narrower than first written.
 
 The sort and the sign call in `BtcReleaseClient.java` are at lines 329 and 332.
 
@@ -145,7 +145,7 @@ This covers P256 or other signature schemes, and contract accounts.
 | K2. Clean rejection | The Bridge tests whether the caller has a usable key. If not, it emits a reject event with a new reason and returns the value, as RSKIP-185 does for small amounts | Recommended for launch. The Bridge is being changed for R1 anyway. |
 | K3. A peg-out method with an explicit BTC destination | Any account, with or without a key, can peg out | The real answer for contract accounts. A separate RSKIP: RSKIP-690 does not provide it, since `releaseBtcTo` still derives the address from the key. |
 
-For K2 the Bridge needs a definition of "has a key". I propose: the transaction carries a secp256k1 signature whose recovered address equals the frame's caller. For a sponsored transaction that must be the sender's signature, never the payer's.
+For K2 the Bridge needs a definition of "has a key". Proposed: the transaction carries a secp256k1 signature whose recovered address equals the frame's caller. For a sponsored transaction that must be the sender's signature, never the payer's.
 
 ### Senders with code, and DEFAULT frames
 

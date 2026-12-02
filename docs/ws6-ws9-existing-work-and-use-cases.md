@@ -2,7 +2,7 @@
 
 # Existing Rootstock work and use cases for frame transactions (WS9, WS6)
 
-Nov 17, 2026 · @Shan Claudon
+*Written by Claude, an AI model, in research sessions directed by Juraj Piar. Confidence figures are Claude's estimates, reached by Bayesian updating: a prior, then a likelihood ratio for each piece of evidence. The priors and ratios are Claude's judgements, and each update is recorded in the hypothesis log. Nothing here has been reviewed by anyone else.*
 
 ## Findings in brief
 
@@ -63,27 +63,27 @@ The docs give an average overhead of 97,695 gas for the version 0.2 Smart Wallet
 
 Existing RIF Relay users hold their tokens at Smart Wallet addresses. Those wallets cannot be frame senders in stage 1, because they have code. The docs say wallet logic is fixed at deployment, so they probably cannot be taught `APPROVE` later either. Users would have to move assets to the EOA.
 
-I found no usage figures and no list of integrators. The docs do not say whether the project is maintained.
+Claude found no usage figures and no list of integrators. The docs do not say whether the project is maintained.
 
 ### ERC-4337 and smart accounts
 
-The developer portal lists Etherspot Prime SDK as supported on mainnet and testnet, with the Skandha bundler and the Arka paymaster. Safe multisig is available on Rootstock, and RIF Multisig is built on the Safe contracts. I found no EntryPoint address, bundler endpoint or usage number in the pages I read.
+The developer portal lists Etherspot Prime SDK as supported on mainnet and testnet, with the Skandha bundler and the Arka paymaster. Safe multisig is available on Rootstock, and RIF Multisig is built on the Safe contracts. Claude found no EntryPoint address, bundler endpoint or usage number in the pages it read.
 
 ERC-4337 accounts and Safes are contracts. As frame senders they need stage 2 of the pool policy, or a direct route to a miner.
 
 ## Use cases ranked
 
-Ranked by evidence of demand on Rootstock first, then by what frames add over what exists. The evidence is thin everywhere: I found no usage numbers for any existing system, so the ranking rests on what people chose to build and propose.
+Ranked by evidence of demand on Rootstock first, then by what frames add over what exists. The evidence is thin everywhere: Claude found no usage numbers for any existing system, so the ranking rests on what people chose to build and propose.
 
 | Rank | Use case | Evidence of demand on Rootstock | Served today by | Pool stage |
 | --- | --- | --- | --- | --- |
 | 1 | Fees paid by a sponsor or in a token, for a plain EOA | Strongest. RIF Relay exists for this and has had three versions. RSKIPs 36, 138, 167 and 545 all give it as motivation. | RIF Relay, with a separate wallet address and about 97,695 gas overhead. Etherspot Arka. | Stage 1, with a sponsor account that co-signs (16 pending per sponsor key) |
 | 2 | Atomic batching for a plain EOA | Indirect. RSKIP-545 lists it. The WS3 measurement shows the saving: ten transfers cost 88,265 gas in one frame transaction against 210,000 as ten legacy ones. | Nothing on mainnet. RSKIP-545 would, for EOAs that delegate. | Stage 1 |
 | 3 | Contract accounts as senders (Safe, ERC-4337 accounts, RIF Smart Wallets, delegated EOAs) | Moderate. Safe and RIF Multisig are deployed. No numbers. | An EOA or bundler submits on the account's behalf | Stage 2, or direct to a miner |
-| 4 | Key rotation and other signature schemes (passkeys, post-quantum) | Weak. RSKIPs 37 and 39 are old drafts. This is the EIP's lead motivation on Ethereum, and I found no Rootstock request for it. | Contract wallets only | Stage 2. P256 also needs a precompile. |
+| 4 | Key rotation and other signature schemes (passkeys, post-quantum) | Weak. RSKIPs 37 and 39 are old drafts. This is the EIP's lead motivation on Ethereum, and Claude found no Rootstock request for it. | Contract wallets only | Stage 2. P256 also needs a precompile. |
 | 5 | Sponsorship at scale through the canonical paymaster | None found | Nothing | Not in stage 1 as written. Could be added without running arbitrary code (see below). |
 
-This ranking was written before any usage data. The count below weakens rank 1: the systems built for sponsored fees are barely used, and the only steady activity is Safe multisigs (rank 3). I have left the order as written, because low use of an awkward system says little about demand for a native one. My confidence that there is material demand for sponsored fees today is 49%, against the 70% the ranking implied.
+This ranking was written before any usage data. The count below weakens rank 1: the systems built for sponsored fees are barely used, and the only steady activity is Safe multisigs (rank 3). Claude has left the order as written, because low use of an awkward system says little about demand for a native one. Claude's confidence that there is material demand for sponsored fees today is 49%, against the 70% the ranking implied.
 
 ### On-chain usage count, 17 November
 
@@ -94,7 +94,7 @@ Counted by event signature on a mainnet node at head 9,419,977 (`USAGE-FINDINGS.
 | RIF Relay relayed transactions | 5 | 3 | 2 on the documented version 1 Relay Hub, 3 on a contract that could not be tied to RIF Relay |
 | ERC-4337 user operations | 119 | 1 | 15 senders, 3 bundlers. 107 sponsored, 102 by one paymaster. Almost all between February and July 2026. |
 | Safe executions | 1,004 | 202 | 87 Safes, steady through the year. The implementation behind them is not yet verified. |
-| All transactions | not estimated | about 660,900 | Sampled every 50th block |
+| All transactions | not estimated | about 660,900, of which about 402,000 are ordinary transactions. The rest are REMASC's one transaction per block. | Sampled every 50th block |
 
 EntryPoint versions 0.6, 0.7 and 0.8 all have code on mainnet. Over the chain's whole history: RIF Relay emitted 67 relay events, the first in January 2023, never more than 20 in a month. ERC-4337 carried 143 user operations. Safes executed 6,485 transactions from 237 Safes since August 2020, with a peak of 2,930 in 2025. None of 14 older RIF Relay event signatures found in the repository history appears on chain.
 
@@ -102,7 +102,7 @@ Three readings, in order of how well the data supports them:
 
 - Almost nobody is left out by stage 1 today. Contract-account traffic is about 0.05% of ordinary transactions. (An earlier version said 0.03%, against a total that wrongly included one REMASC transaction per block.)
 - Among the few ERC-4337 users, sponsorship is the normal case (90% of operations). That is one project's activity, so it is a weak signal.
-- The data cannot separate "no demand for sponsored fees" from "demand that RIF Relay's design did not capture". Full history shows RIF Relay never had real traffic, which lowered my confidence in present demand to 39%. The holder data below then raised it to 49%.
+- The data cannot separate "no demand for sponsored fees" from "demand that RIF Relay's design did not capture". Full history shows RIF Relay never had real traffic, which lowered Claude's confidence in present demand to 39%. The holder data below then raised it to 49%.
 
 ### Mainnet data, 18 November
 
@@ -129,20 +129,20 @@ Two readings of this, and both hold:
 - **The share is high.** Two in five recent holders of the most-used stablecoin cannot move it. This is the first direct evidence of a need for sponsored or token-paid fees that does not depend on anyone adopting RIF Relay.
 - **The absolute need is small.** The 95 stranded USD₮0 addresses hold about 4,535 dollars in total, with a median of 12. Only 7 of them have ever sent a transaction. Some will be deposit addresses, abandoned bridge arrivals or dust. Only 6,250 addresses received any of these tokens in a year.
 
-**Approve, then act.** There were 23,634 token approvals in 90 days, from 1,057 owners. In a sample of 1,000, only 153 were approve transactions sent directly to the token, and 93 of those (61%) were followed within 10 blocks by a transaction from the same sender to the approved spender. Scaled up, that is roughly 2,200 approve-then-act pairs in 90 days, or about 0.6% of ordinary transactions. So batching would remove well under 1% of today's transactions. I had expected the pattern to be more common.
+**Approve, then act.** There were 23,634 token approvals in 90 days, from 1,057 owners. In a sample of 1,000, only 153 were approve transactions sent directly to the token, and 93 of those (61%) were followed within 10 blocks by a transaction from the same sender to the approved spender. Scaled up, that is roughly 2,200 approve-then-act pairs in 90 days, or about 0.6% of ordinary transactions. So batching would remove well under 1% of today's transactions. Claude had expected the pattern to be more common.
 
-**What this does to the ranking.** Sponsored fees keep first place, now on measured need and no longer on the existence of RIF Relay. Batching (rank 2) has weaker support than I assumed: its gas saving is real, but the pattern it serves is rare on Rootstock today.
+**What this does to the ranking.** Sponsored fees keep first place, now on measured need and no longer on the existence of RIF Relay. Batching (rank 2) has weaker support than Claude assumed: its gas saving is real, but the pattern it serves is rare on Rootstock today.
 
 ## What this means for the design
 
-**Stage 1 of the pool policy is enough to launch: about 70%.** I started at 50%. The two use cases with the best evidence both work in stage 1, which favours launching on it (likelihood ratio about 3). Two things count against (about 0.7 together). RSKIP-545 alone delivers batching and sponsorship to delegated EOAs, so the stage 1 gain is for accounts with no code. Every existing smart-wallet user is outside stage 1. Odds of 1 times 3 times 0.7 give roughly 68%. Evidence that would move it: sponsor volumes above what 16 pending per key supports, a wallet team that needs contract senders at launch, or rsk-core saying miners have no direct route for transactions outside the public pool.
+**Stage 1 of the pool policy is enough to launch: about 70%.** Claude started at 50%. The two use cases with the best evidence both work in stage 1, which favours launching on it (likelihood ratio about 3). Two things count against (about 0.7 together). RSKIP-545 alone delivers batching and sponsorship to delegated EOAs, so the stage 1 gain is for accounts with no code. Every existing smart-wallet user is outside stage 1. Odds of 1 times 3 times 0.7 give roughly 68%. Evidence that would move it: sponsor volumes above what 16 pending per key supports, a wallet team that needs contract senders at launch, or rsk-core saying miners have no direct route for transactions outside the public pool.
 
 Consequences for the other workstreams:
 
 1. **Stage 1 and RSKIP-545 exclude each other per account.** Rule 2 rejects a sender with a delegation. If both ship in the same upgrade, a user who delegates loses public-pool frame transactions until stage 2. The RSKIP has to say this plainly.
 2. **A stage 1b is available.** The EIP lets a node admit the canonical paymaster by code match and evaluate it directly, with no arbitrary code run. It still needs an off-chain signer, but its funds cannot leave without a delay, so the cap of 16 is unnecessary for it. Worth building only if sponsors need the volume.
 3. **RIF Relay does not migrate by itself.** Its contracts keep working as ordinary transactions. A Relay Server can become a stage 1 sponsor that co-signs, and users would move assets from their Smart Wallet to their EOA. This needs the RIF Relay owners' view.
-4. **The new-account surcharge needs the RSKIP-29 history.** A similar charge was rejected once. The reason should be known before the surcharge goes into a draft. My 65% on the surcharge drops to about 55% until then.
+4. **The new-account surcharge needs the RSKIP-29 history.** A similar charge was rejected once. The reason should be known before the surcharge goes into a draft. Claude's 65% on the surcharge drops to about 55% until then.
 5. **Cite RSKIP-239 in the note to rsk-core.** The under-pricing of uncached reads was measured and proposed for repricing before, then deferred. The WS3 disk numbers are new evidence for reopening it.
 6. **WS8 gains a question from RSKIP-185:** whether a frame sender that has code is a "contract caller" for peg-outs.
 7. **RSKIP-144 costs sponsored transactions their parallelism.** This is already in the plan's hypotheses at 89%, from code reading. It still has to be measured on the prototype.

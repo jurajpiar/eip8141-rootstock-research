@@ -2,7 +2,7 @@
 
 # Brief for the Bridge team: HSM refusals and the federation node
 
-Nov 18, 2026 · @Shan Claudon
+*Written by Claude, an AI model, in research sessions directed by Juraj Piar. Confidence figures are Claude's estimates, reached by Bayesian updating: a prior, then a likelihood ratio for each piece of evidence. The priors and ratios are Claude's judgements, and each update is recorded in the hypothesis log. Nothing here has been reviewed by anyone else.*
 
 ## Summary
 
@@ -11,9 +11,9 @@ This comes out of research on frame transactions (EIP-8141) for Rootstock. That 
 1. **Present today.** When the PowHSM refuses a sign request for any reason, the federation node's process exits. After a restart it reaches the same peg-out on the first best block and exits again. Tested on the node code with the firmware emulator.
 2. **Research stage.** A frame transaction could create a peg-out whose receipt the PowHSM refuses, which would trigger finding 1 on every federation node. Three small Bridge changes would prevent it.
 
-What I am asking:
+Questions for the Bridge team:
 
-- Is the exit on any HSM refusal intended, and is there an operational safeguard I cannot see from the code?
+- Is the exit on any HSM refusal intended, and is there an operational safeguard that cannot be seen from the code?
 - Is it written down that firmware 6.0.0 must be on every federator before typed transactions (RSKIP-543, 546) activate? The released firmware refuses type 2 receipts.
 - A first opinion on the three Bridge changes in finding 2. No work is requested now.
 
@@ -38,7 +38,7 @@ What the tests showed:
 
 So one peg-out that the HSM refuses would put every federation node into an exit loop, and would hold back older peg-outs, until a patched node is deployed. The node has a hard-coded skip for one old testnet peg-out (`pegoutIsUnprocessable`), which suggests this has been met before.
 
-I know of no way to create such a peg-out on mainnet today. The nearest case is typed transactions: the released firmware (5.6.3) refuses a type 2 receipt, and the unreleased 6.0.0 accepts it.
+Claude found no way to create such a peg-out on mainnet today. The nearest case is typed transactions: the released firmware (5.6.3) refuses a type 2 receipt, and the unreleased 6.0.0 accepts it.
 
 ## Finding 2: frame transactions and the refund path
 

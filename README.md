@@ -24,7 +24,10 @@ Read in this order for the argument, or start with the draft RSKIP for the curre
 | --- | --- |
 | [Research plan](docs/research-plan.md) | Questions, workstreams, status, decisions taken. |
 | [Hypothesis log](docs/hypothesis-log.md) | Append-only history of every belief change, with predictions logged before each test. |
-| [Draft RSKIP](docs/draft-rskip-frame-transactions.md) | First full draft. Each position is marked Settled, Proposed or Open. |
+| [Draft RSKIP](docs/rskip-frame-transactions.md) | The consensus rules, in the format and at the length of the RSKIP repository. |
+| [Proposal analysis](docs/frame-transactions-proposal-analysis.md) | How firm each position is (Settled, Proposed or Open), the evidence, the open questions and the test record. |
+| [Specification sheet](docs/frame-transactions-spec-sheet.md) | Constants, encodings and formulas for implementers. Restates the RSKIP. |
+| [Transaction pool policy](docs/frame-transactions-pool-policy.md) | Stage 1 admission rules, miner rules and what was tested. Not consensus. |
 | [Deviation register](docs/ws2-deviation-register.md) | Every rule of EIP-8141 read against Rootstock, with the conformance results. |
 | [Fee and gas model](docs/ws3-fee-and-gas-model.md) | WS3: constants, base fee reading, measurements. |
 | [Receipts, transfer logs, introspection](docs/ws4-receipts-transfer-logs-introspection.md) | WS4: receipt encoding and the user-visible open rows. |

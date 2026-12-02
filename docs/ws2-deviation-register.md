@@ -2,16 +2,16 @@
 
 # Deviation register: EIP-8141 on Rootstock (WS2)
 
-Nov 18, 2026 · @Shan Claudon
+*Written by Claude, an AI model, in research sessions directed by Juraj Piar. Confidence figures are Claude's estimates, reached by Bayesian updating: a prior, then a likelihood ratio for each piece of evidence. The priors and ratios are Claude's judgements, and each update is recorded in the hypothesis log. Nothing here has been reviewed by anyone else.*
 
 ## Findings in brief
 
-- The register has 47 rows: the 45 counted here, and two added by the conformance run of 18 November (see that section). Rootstock takes 14 of the EIP's rules as written, adapts 12, replaces 8, drops 6, adds 1 and has no position yet on 4.
+- The register has 47 rows: the 45 counted here, and two added by the conformance run of 18 November (see that section). Rootstock takes 14 of the EIP's rules as written, adapts 12, replaces 8, drops 6, adds 1 and has no settled position on 4. Three of those four now have a proposed position (rows 12, 19 and 32). Row 36 is still unread.
 - Most deviations trace to one cause: seven of the thirteen EIPs that EIP-8141 requires have no Rootstock counterpart.
 - Five deviations are new in this pass. The one with consequences is the expiry verifier: the EIP's deployment transaction is invalid on Rootstock because of the block rule that caps the gas price at 100 times the minimum.
-- Three open rows touch what a user sees and so fall under the compatibility rule: the receipt shape, the missing transfer log, and the values returned by the state-gas introspection parameters. All three now have desk positions in the receipts note (WS4), and their rows below still read as they did before it.
+- Three rows touch what a user sees and so fall under the compatibility rule: the receipt shape (row 32), the missing transfer log (row 19), and the values returned by the state-gas introspection parameters (row 35). All three have positions in the receipts note (WS4) and the draft RSKIP, and their rows below state them.
 - No recommendation from the fee, pool or Bridge notes changes.
-- 29 of the 45 positions are tested, 12 are read and 4 rest on inference or have not been examined.
+- At the first pass 29 of the 45 positions were tested, 12 were read and 4 rested on inference or had not been examined. Atomic batches, transient storage and the introspection opcodes have been tested since.
 
 ## How to read the register
 
@@ -45,7 +45,7 @@ Basis says what the position rests on: **tested** (run on the prototype or a nod
 | 9 | P256 signature, 6,700 gas | Invalid. No RSKIP proposes a P256 precompile. | Dropped | Read |
 | 10 | ARBITRARY signature, 100 gas | Same | Same | Inferred. Not measured. |
 | 11 | Canonical signature hash, low-s rule, recovery id 0 or 1 | Same | Same | Tested |
-| 12 | Expiry verifier frame, with the verifier deployed by a presigned legacy transaction at 1,000 gwei | The frame rule can be kept. The EIP's deployment transaction is invalid on Rootstock (see "New in this pass"). | Open | Read. **New.** |
+| 12 | Expiry verifier frame, with the verifier deployed by a presigned legacy transaction at 1,000 gwei | The frame rule is kept, and its static rules are tested. The EIP's deployment transaction is invalid on Rootstock (see "New in this pass"). Proposed in the draft RSKIP: the activation installs the verifier's code at the EIP's address. | Open | Read. **New.** |
 | 13 | Default code for accounts with no code: a secp256k1 signature at index 0 approves execution, at index 1 payment only | Same | Same | Tested |
 | 14 | The EIP-3607 ban on senders with code does not apply to frame transactions | Same in consensus. The stage 1 pool refuses senders with code or a delegation. | Adapted | Tested |
 
@@ -56,16 +56,16 @@ Basis says what the position rests on: **tested** (run on the prototype or a nod
 | 15 | Nonce check and signature validation before any frame runs | Same | Same | Tested |
 | 16 | Frame entry charges the target's warm or cold access (EIP-2929) | A flat 700 gas when the target is not the sender. Rootstock has no warm and cold accounting. | Replaced | Tested against `CALL`, cached state only |
 | 17 | `caller` and `ORIGIN` are the sender in SENDER frames and the entry point `0xaa` otherwise | Same. In rskj the origin is read only by the `ORIGIN` opcode (`VM.java:694`), so nothing in the node assumes it is an EOA. | Same | Read. The origin check is new. |
-| 18 | A value frame to a new account charges 183,600 state gas | A surcharge of 14,000 gas | Replaced | Measured state bytes. The value is a policy choice at 55%. |
-| 19 | A value transfer emits the EIP-7708 transfer log | No position. Rootstock has no EIP-7708. | Open | Read. **New.** |
+| 18 | A value frame to a new account charges 183,600 state gas | A surcharge of 14,000 gas | Replaced | Measured state bytes. The value is a policy choice at 50%. |
+| 19 | A value transfer emits the EIP-7708 transfer log | Proposed, 70%: no log at launch, and EIP-7708 for the whole chain in a separate RSKIP. Rootstock has no EIP-7708 today. | Open | Read. **New.** |
 | 20 | A frame may target a precompile | Same, with three Bridge changes as a precondition | Adapted | Tested |
 | 21 | A delegated target runs its EIP-7702 code | Same, through RSKIP-545 | Same | Read |
 | 22 | VERIFY frames are static, and a failing one makes the transaction invalid | Same. On Rootstock that makes the block invalid, so block builders must evict such transactions. | Same | Tested |
-| 23 | Atomic batches roll back together. Transient storage is cleared between frames. | Same | Same | Tested on 18 November: 14 of 14 rules pass after implementation, 7 failed before. Six points where the EIP's text leaves a choice open are listed in the test results. |
+| 23 | Atomic batches roll back together. Transient storage is cleared between frames. | Same | Same | Tested on 18 November: 14 of 14 rules pass after implementation, 7 failed before. Two points where the EIP's text leaves a choice open are fixed in the draft RSKIP, as Ethereum's reference implementation has them. |
 | 24 | Fee budget: `max_cost` from the base fee and the tip, `GASPRICE` as a lower bound | The EIP's formula with base fee zero, valid when the resulting gas price is at least the block's minimum gas price. Lean, 65%. | Adapted | Both readings run in code |
 | 25 | No ceiling on the price paid | The gas price must not exceed 100 times the block's minimum gas price, by a block validity rule (RSKIP-252). The pool applies 80 times. | Added | Read. **New** as a consensus rule: earlier notes recorded only the pool limit. |
 | 26 | Two gas dimensions, with a separate state-gas pool per frame (EIP-8037) | One pool per frame. Both limits are accepted and added. | Replaced | Tested |
-| 27 | Intrinsic cost: 12,000, plus 475 per frame, calldata, signatures and 6,000 per value frame | The same formula, with a floor equal to the legacy cost (21,000 plus calldata) applied before refunds | Adapted | Tested. 85%. |
+| 27 | Intrinsic cost: 12,000, plus 475 per frame, calldata, signatures and 6,000 per value frame | The same formula, with a floor equal to the legacy cost (21,000 plus calldata) applied before refunds | Adapted | Tested. 80%. |
 | 28 | Calldata floor of 16 gas per token (EIP-7976) | None. Calldata stays at 16 and 4 gas per byte. | Dropped | Tested |
 | 29 | Refund capped at one fifth of gas used | Capped at one half, as today | Replaced | Tested |
 | 30 | Base fee burned, tip to the coinbase | The whole fee goes to REMASC. Nothing is burned. | Replaced | Tested |
@@ -73,7 +73,7 @@ Basis says what the position rests on: **tested** (run on the prototype or a nod
 | 32 | Receipt `[cumulative_gas_used, payer, [frame receipts]]`, with no transaction-level status | A Rootstock layout with the legacy fields first and frame results appended (80%). Built and tested: the per-frame view is rebuilt in every case, and the PowHSM accepts it with two small firmware changes. | Open | Tested for the PowHSM |
 | 33 | `APPROVE` at opcode `0xaa` | Same. The opcode has been free since Iris. | Same | Tested |
 | 34 | `APPROVE` charges state gas when it creates the sender's account | No charge | Dropped | Tested |
-| 35 | Introspection opcodes `0xb0` to `0xb5` | Same numbers and costs. The three state-gas parameters have no defined value under one gas pool. The blob count is always zero. | Adapted, part open | Not tested. The state-gas point is **new.** |
+| 35 | Introspection opcodes `0xb0` to `0xb5` | Same numbers and costs. All six are built and tested since 18 November. The three state-gas parameters return stand-in values (proposed, 70%): the declared state limit, zero used, and the declared limit as gas left. The blob count is always zero. | Adapted, part open | Not tested. The state-gas point is **new.** |
 | 36 | Receipt and blob encodings in the peer-to-peer protocol | No message carrying receipts was found in rskj. Transaction and block messages are not yet read. | Open | Not read |
 
 ## Register, part 3: mempool and required EIPs
@@ -175,7 +175,7 @@ Fifteen cases differed in the first run for reasons already in this register: th
 
 ### Prototype bugs found in the first run (all fixed)
 
-Twenty-one cases fail because the prototype does not yet do what the EIP says. These are defects to fix, not deviations.
+Twenty-one cases failed in the first run because the prototype did not do what the EIP says. They were defects, not deviations, and all are fixed on `fixes-spike`. The table describes each bug as it was found.
 
 | Bug | Cases |
 | --- | --- |
@@ -187,21 +187,21 @@ Twenty-one cases fail because the prototype does not yet do what the EIP says. T
 
 ### Not exercised by this run
 
-The pool, RPC, fork activation, block-level rules such as the price ceiling, and the Bridge. The pull request has also moved on since the commit used, with changes to `APPROVE` and gas.
+The pool, RPC, fork activation, block-level rules such as the price ceiling, and the Bridge. The pull request's later head `4391c9570` changes no rule (see the rerun above).
 
 ## Not yet read or not yet tested
 
 | Item | State |
 | --- | --- |
-| Atomic batches (row 7, 23) | In the spike's parser. Rollback not tested. |
-| Transient storage cleared between frames (row 23) | Not implemented in the spike |
-| Introspection opcodes (row 35) | `TXPARAM` and `FRAMEPARAM` untested in the spike |
+| Atomic batches (row 7, 23) | Done. Built and tested on 18 November, rollback included. |
+| Transient storage cleared between frames (row 23) | Done. Built and tested on 18 November. |
+| Introspection opcodes (row 35) | Done. All six opcodes are built and tested since 18 November. |
 | ARBITRARY signature cost (row 10) | Taken from the EIP, not measured |
 | Peer-to-peer messages for frame transactions and receipts (row 36) | Not read |
 | RPC: receipt shape, derived status, gas estimation per frame | Not designed |
 | Canonical paymaster code and its own deployment | Not read against Rootstock |
 | The EIP's Rationale and worked examples | Skimmed for rules only |
-| EIP-8141 changes after `dc5d5fa` | Not tracked since 1 November |
+| EIP-8141 changes after `dc5d5fa` | The EIP text was unchanged on 17 November, and Ethereum's reference implementation showed no rule change up to 18 November. Nothing later has been checked. |
 | The texts of EIPs 2780, 7708, 7778, 7825, 7976 and 8037 | Read only as EIP-8141 quotes them |
 
 ## Sources

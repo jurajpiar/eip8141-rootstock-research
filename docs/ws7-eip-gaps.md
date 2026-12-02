@@ -2,7 +2,7 @@
 
 # Gaps in EIP-8141 found from the Rootstock work (WS7, internal)
 
-Nov 18, 2026 · @Shan Claudon
+*Written by Claude, an AI model, in research sessions directed by Juraj Piar. Confidence figures are Claude's estimates, reached by Bayesian updating: a prior, then a likelihood ratio for each piece of evidence. The priors and ratios are Claude's judgements, and each update is recorded in the hypothesis log. Nothing here has been reviewed by anyone else.*
 
 ## Findings in brief
 
@@ -12,12 +12,12 @@ This is an internal note. Nothing in it has been posted to the EIP repository, t
 - Of thirteen candidates collected during the work, seven survive as gaps in the EIP's text and six are dropped.
 - Three of the seven affect behaviour or tooling: whether a skipped SENDER frame is checked for approval, a rolled-back frame that still reports success, and the missing rule for a transaction-level status.
 - Two are editorial, and two matter mainly to chains other than Ethereum.
-- Two candidates I had carried since the fee work were already answered in the text we pinned.
-- I could not check whether any of the seven has been raised already. Only the first 20 posts of the discussion thread were read, and no open pull requests.
+- Two candidates Claude had carried since the fee work were already answered in the text we pinned.
+- Claude could not check whether any of the seven has been raised already. Only the first 20 posts of the discussion thread were read, and no open pull requests.
 
 ## What changed in the EIP since the pin
 
-Nothing. I read the public repository at `3db38a37` (17 November). The last commit to `EIPS/eip-8141.md` is still `dc5d5fa` of 1 November, the commit all our work is pinned to. The deviation register needs no change, and the draft RSKIP can pin the same commit.
+Nothing. Claude read the public repository at `3db38a37` (17 November). The last commit to `EIPS/eip-8141.md` is still `dc5d5fa` of 1 November, the commit all our work is pinned to. The deviation register needs no change, and the draft RSKIP can pin the same commit.
 
 The draft had been changing quickly before that: 20 commits between 20 August and 1 November, including the move to a `max_fee` budget, the expiry verifier as a standard contract, and block gas counted before refunds. Seventeen quiet days are not a sign that it has settled.
 
@@ -25,7 +25,7 @@ Not checked: open pull requests against the EIP, which could carry pending chang
 
 ## Gaps that survive
 
-Seven points are not addressed in the text at `dc5d5fa`. I could not establish whether anyone has raised them already, for the reason given above. Five came from implementing the rules on the prototype, and two from reading the EIP against Rootstock.
+Seven points are not addressed in the text at `dc5d5fa`. Claude could not establish whether anyone has raised them already, for the reason given above. Five came from implementing the rules on the prototype, and two from reading the EIP against Rootstock.
 
 ### 1. A skipped SENDER frame and the approval check
 
@@ -101,7 +101,7 @@ Points 1 to 3 affect behaviour or tooling and are worth raising. Points 4 and 5 
 
 Added later on 18 November. Pull request 3936 in `ethereum/execution-specs` (head `f6c11c6db`, 16 November, not merged) contains a reference implementation of EIP-8141 and a test suite. Its tests target exactly the EIP text we pinned.
 
-I read its frame loop (`frame_interpreter.py`). On three of the points above it does what the prototype does:
+Claude read its frame loop (`frame_interpreter.py`). On three of the points above it does what the prototype does:
 
 - **Point 1:** a skipped frame is passed over before the approval check, so a skipped SENDER frame is not checked.
 - **Point 4:** a batch unrolls on any failure status, revert or halt.
@@ -115,7 +115,7 @@ So the risk that Rootstock diverges on points 1 and 4 is lower than the text alo
 
 | Candidate | Why dropped |
 | --- | --- |
-| `GASPRICE` is a lower bound on the price paid | Already in the text we pinned. Backwards Compatibility says so and warns contracts that reimburse `gas * GASPRICE`. Added on 22 October. I carried this as a gap for two days without re-reading that section. |
+| `GASPRICE` is a lower bound on the price paid | Already in the text we pinned. Backwards Compatibility says so and warns contracts that reimburse `gas * GASPRICE`. Added on 22 October. Claude carried this as a gap for two days without re-reading that section. |
 | A tight `max_fee` does not mean a zero tip | The same behaviour seen from the wallet's side. Covered by "Payer Fee Exposure" and the fee budget text. |
 | Whether transient storage is cleared between frames of one batch | The text is unambiguous: cleared between frames, with no exception for batches. Implemented as written. |
 | The self-destruct list of unrolled frames. Retracted on 18 November as a prototype gap: the fixes task read the code and found no defect, and five new tests pass. | An implementation detail of the prototype, covered by "state changes" in the EIP. The prototype's own gap here (the list is not journalled per frame) is ours to fix. |
@@ -133,7 +133,7 @@ Nothing has been posted anywhere. The options, with what each would reveal:
 | Raise points 1 to 5 upstream | That someone has implemented the batch rules closely enough to find them. They are generic and say nothing about Rootstock. A comment under a personal account is still public and attributable. |
 | Raise points 6 and 7 upstream | That Rootstock is working on frame transactions. Both rest on Rootstock's Bridge and its gas price rule. |
 
-Before anything is raised, the rest of the discussion thread and the open pull requests should be read, so that nothing already answered is repeated. I read only the first 20 posts.
+Before anything is raised, the rest of the discussion thread and the open pull requests should be read, so that nothing already answered is repeated. Claude read only the first 20 posts.
 
 There is a reason to raise points 1 to 3 at some stage: if the EIP settles them differently from the prototype, Rootstock's implementation would diverge from Ethereum's on behaviour that users can observe, which the compatibility goal rules out. Raising them early is the way to influence the answer.
 

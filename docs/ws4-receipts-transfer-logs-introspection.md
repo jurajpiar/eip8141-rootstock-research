@@ -2,7 +2,7 @@
 
 # Receipts, transfer logs and introspection for frame transactions (WS4)
 
-Nov 18, 2026 · @Shan Claudon
+*Written by Claude, an AI model, in research sessions directed by Juraj Piar. Confidence figures are Claude's estimates, reached by Bayesian updating: a prior, then a likelihood ratio for each piece of evidence. The priors and ratios are Claude's judgements, and each update is recorded in the hypothesis log. Nothing here has been reviewed by anyone else.*
 
 ## Findings in brief
 
@@ -16,7 +16,7 @@ This note settles a position on the three open points of the [deviation register
 
 - Every receipt consumer inside the node works from a flat log list, which is why the Rootstock layout costs less than the EIP's.
 - The single gas pool has two side effects on what contract code observes that the fee note did not examine: the execution-limit parameter undercounts what a frame can spend, and `GAS` reports the merged remainder.
-- The peer-to-peer row of the register is settled for receipts: I found no message that carries them.
+- The peer-to-peer row of the register is settled for receipts: Claude found no message that carries them.
 
 ## What reads a receipt on Rootstock
 
@@ -31,7 +31,7 @@ Rootstock's receipts already differ from Ethereum's. A legacy receipt has six fi
 | `eth_getLogs`, filters, subscriptions | `LogFilter.java`, `LogsNotificationEmitter.java` | A flat log list in order, for the log index |
 | Federation node | `ReleaseCreationInformationGetter.java` | A flat log list, to find the peg-out event |
 | PowHSM firmware | `auth_receipt.c` | Type `0x01` to `0x04` or legacy. Four or six top-level fields. Logs in the fourth field. Depth of four. |
-| Peer-to-peer protocol | `co.rsk.net` | Nothing. I found no message that carries receipts. |
+| Peer-to-peer protocol | `co.rsk.net` | Nothing. Claude found no message that carries receipts. |
 
 Every consumer inside the node works from a flat list of logs. The EIP's receipt, `[cumulative_gas_used, payer, [[status, gas_used, logs], ...]]`, has no bloom and nests the logs per frame, so each consumer would need a flattening step, and the PowHSM would need a new parsing path.
 
@@ -59,7 +59,7 @@ Either option leaves the Bridge guard in place. The firmware refuses type `0x06`
 
 ### Test results, 18 November
 
-Run by Claude Code on a local branch `receipt-spike`. Full record in `RECEIPT-FINDINGS.md`.
+Run by Claude Code on branch `receipt-spike`. Full record in `RECEIPT-FINDINGS.md`.
 
 - **Implemented** at all three sites that build a receipt.
 - **Per-frame view:** rebuilt correctly in 92 of 92 checks, covering every transaction shape in the earlier tests, a frame with no logs, a reverted frame that had emitted logs, 64 frames, and atomic batches. The only thing the encoding cannot carry is the EIP's two-part gas figure.
@@ -76,7 +76,7 @@ On the PowHSM emulator, with the refund case from the Bridge audit:
 
 So two small firmware changes are enough, as predicted, and the type byte alone is not.
 
-A cost I had not weighed: the bloom adds about 259 bytes. A frame receipt with no logs is 298 bytes against 39 in the EIP's shape, and at 64 frames the two are close (2,161 against 2,078). Every Rootstock receipt carries a bloom today, so this is the existing cost and not a new one. If it matters, the bloom field could be left empty and computed from the logs, which keeps the field positions. That variant is untested.
+A cost Claude had not weighed: the bloom adds about 259 bytes. A frame receipt with no logs is 298 bytes against 39 in the EIP's shape, and at 64 frames the two are close (2,161 against 2,078). Every Rootstock receipt carries a bloom today, so this is the existing cost and not a new one. If it matters, the bloom field could be left empty and computed from the logs, which keeps the field positions. That variant is untested.
 
 ## Transfer logs for value frames
 
@@ -96,7 +96,7 @@ So on Ethereum the transfer log is a property of the chain, for all transaction 
 
 **Recommendation: T1 at launch, at 70%, with T3 left as a separate proposal.** The compatibility rule lets the chains differ where they already differ, and native transfers without logs is such a difference today. The RSKIP should state it plainly, because wallets built for Ethereum after EIP-7708 will expect the log.
 
-If T3 is ever taken up, the PowHSM is not an obstacle by my reading: it looks only for logs emitted by the Bridge and skips the rest. That is read, not tested.
+If T3 is ever taken up, the PowHSM is not an obstacle by Claude's reading: it looks only for logs emitted by the Bridge and skips the rest. That is read, not tested.
 
 ## State-gas introspection under one gas pool
 

@@ -2,7 +2,7 @@
 
 # Mempool and DoS policy for frame transactions on Rootstock (WS5)
 
-Nov 17, 2026 · @Shan Claudon
+*Written by Claude, an AI model, in research sessions directed by Juraj Piar. Confidence figures are Claude's estimates, reached by Bayesian updating: a prior, then a likelihood ratio for each piece of evidence. The priors and ratios are Claude's judgements, and each update is recorded in the hypothesis log. Nothing here has been reviewed by anyone else.*
 
 ## Proposal in brief
 
